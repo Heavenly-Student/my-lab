@@ -1,0 +1,1272 @@
+{
+ "about": "P2 coverage manifest. Every heading of every source chapter -> the guide section that will hold it. Section ids here are the PROPOSED ids for the new/merged sections (endo-*, g2-lft-*, g3-rft-*, g4-ua-*); they use a chapter prefix so they cannot collide with existing ids such as g3-17. When a segment lands, keep the id or edit it here in the same commit. Checked by tools/check-coverage.js (wire into validate.js).",
+ "sources": {
+  "endocrine": "Endocrine_System_Chapter_expanded.docx",
+  "lft": "LFT_Chapter.docx",
+  "rft": "RFT_Chapter.docx",
+  "urinalysis": "Urinalysis_Chapter.docx"
+ },
+ "headings": [
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "1. Why the endocrine system matters",
+   "section": "endo-1",
+   "segment": "E1",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "2. What is a hormone?",
+   "section": "endo-2",
+   "segment": "E1",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "3. Chemical classes of hormones",
+   "section": "endo-3",
+   "segment": "E1",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Peptide and protein hormones",
+   "section": "endo-3",
+   "segment": "E1",
+   "role": "content",
+   "anchor": "peptide-and-protein-hormones"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Steroid hormones",
+   "section": "endo-3",
+   "segment": "E1",
+   "role": "content",
+   "anchor": "steroid-hormones"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Amino acid derivatives",
+   "section": "endo-3",
+   "segment": "E1",
+   "role": "content",
+   "anchor": "amino-acid-derivatives"
+  },
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "4. How hormones communicate with cells",
+   "section": "endo-4",
+   "segment": "E2",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "4.1 Cell-surface receptors and second messengers",
+   "section": "endo-4-1",
+   "segment": "E2",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "The G-protein cycle",
+   "section": "endo-4-1",
+   "segment": "E2",
+   "role": "content",
+   "anchor": "the-g-protein-cycle"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "The Gs pathway: cAMP and protein kinase A",
+   "section": "endo-4-1",
+   "segment": "E2",
+   "role": "content",
+   "anchor": "the-gs-pathway-camp-and-protein-kinase-a"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "The Gq pathway: IP3, DAG and calcium",
+   "section": "endo-4-1",
+   "segment": "E2",
+   "role": "content",
+   "anchor": "the-gq-pathway-ip3-dag-and-calcium"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "The Gi pathway",
+   "section": "endo-4-1",
+   "segment": "E2",
+   "role": "content",
+   "anchor": "the-gi-pathway"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "4.2 Receptor tyrosine kinases",
+   "section": "endo-4-2",
+   "segment": "E2",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "4.3 Intracellular receptors",
+   "section": "endo-4-3",
+   "segment": "E2",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "4.4 Switching signals off",
+   "section": "endo-4-4",
+   "segment": "E2",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "4.5 Fast and brief, or slow and lasting",
+   "section": "endo-4-5",
+   "segment": "E2",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "4.6 The four receptor superfamilies: the complete framework",
+   "section": "endo-4-6",
+   "segment": "E2",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Ligand-gated ion channels",
+   "section": "endo-4-6",
+   "segment": "E2",
+   "role": "content",
+   "anchor": "ligand-gated-ion-channels"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "More on GPCR structure and the G-protein cycle",
+   "section": "endo-4-6",
+   "segment": "E2",
+   "role": "content",
+   "anchor": "more-on-gpcr-structure-and-the-g-protein-cycle"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Kinase-linked receptors",
+   "section": "endo-4-6",
+   "segment": "E2",
+   "role": "content",
+   "anchor": "kinase-linked-receptors"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Nuclear receptors",
+   "section": "endo-4-6",
+   "segment": "E2",
+   "role": "content",
+   "anchor": "nuclear-receptors"
+  },
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "5. The major endocrine glands",
+   "section": "endo-5",
+   "segment": "E3",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "5.1 Hypothalamus and pituitary",
+   "section": "endo-5-1",
+   "segment": "E3",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Anterior pituitary (adenohypophysis)",
+   "section": "endo-5-1",
+   "segment": "E3",
+   "role": "content",
+   "anchor": "anterior-pituitary-adenohypophysis"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Posterior pituitary (neurohypophysis)",
+   "section": "endo-5-1",
+   "segment": "E3",
+   "role": "content",
+   "anchor": "posterior-pituitary-neurohypophysis"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "5.2 Thyroid gland",
+   "section": "endo-5-2",
+   "segment": "E3",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "How thyroid hormone is made",
+   "section": "endo-5-2",
+   "segment": "E3",
+   "role": "content",
+   "anchor": "how-thyroid-hormone-is-made"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Actions",
+   "section": "endo-5-2",
+   "segment": "E3",
+   "role": "content",
+   "anchor": "actions"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "5.3 Parathyroid glands",
+   "section": "endo-5-3",
+   "segment": "E3",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "5.4 Adrenal glands",
+   "section": "endo-5-4",
+   "segment": "E3",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Adrenal cortex",
+   "section": "endo-5-4",
+   "segment": "E3",
+   "role": "content",
+   "anchor": "adrenal-cortex"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Adrenal medulla",
+   "section": "endo-5-4",
+   "segment": "E3",
+   "role": "content",
+   "anchor": "adrenal-medulla"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "5.5 Pancreas",
+   "section": "endo-5-5",
+   "segment": "E3",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "5.6 Gonads",
+   "section": "endo-5-6",
+   "segment": "E3",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "5.7 Pineal gland",
+   "section": "endo-5-7",
+   "segment": "E3",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "6. How the endocrine system is regulated",
+   "section": "endo-6",
+   "segment": "E4",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "6.1 Negative feedback",
+   "section": "endo-6-1",
+   "segment": "E4",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "6.2 Positive feedback",
+   "section": "endo-6-2",
+   "segment": "E4",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "6.3 Rhythms and pulsatile secretion",
+   "section": "endo-6-3",
+   "segment": "E4",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "7. Laboratory assessment of endocrine function",
+   "section": "endo-7",
+   "segment": "E4",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "7.1 Why most hormone tests show no colour",
+   "section": "endo-7-1",
+   "segment": "E4",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "7.2 Immunoassay principles",
+   "section": "endo-7-2",
+   "segment": "E4",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Sandwich (immunometric) assay: large hormones",
+   "section": "endo-7-2",
+   "segment": "E4",
+   "role": "content",
+   "anchor": "sandwich-immunometric-assay-large-hormones"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Competitive assay: small hormones",
+   "section": "endo-7-2",
+   "segment": "E4",
+   "role": "content",
+   "anchor": "competitive-assay-small-hormones"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Indirect (antibody) assay: autoantibodies",
+   "section": "endo-7-2",
+   "segment": "E4",
+   "role": "content",
+   "anchor": "indirect-antibody-assay-autoantibodies"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Pitfalls that change the result",
+   "section": "endo-7-2",
+   "segment": "E4",
+   "role": "content",
+   "anchor": "pitfalls-that-change-the-result"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "7.3 Reagent chemistry that does give a colour",
+   "section": "endo-7-3",
+   "segment": "E4",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "7.4 Collecting the sample properly",
+   "section": "endo-7-4",
+   "segment": "E4",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "7.5 Interpreting results gland by gland",
+   "section": "endo-7-5",
+   "segment": "E5",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Thyroid",
+   "section": "endo-7-5",
+   "segment": "E5",
+   "role": "content",
+   "anchor": "thyroid"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Parathyroid, calcium and phosphate",
+   "section": "endo-7-5",
+   "segment": "E5",
+   "role": "content",
+   "anchor": "parathyroid-calcium-and-phosphate"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Adrenal gland",
+   "section": "endo-7-5",
+   "segment": "E5",
+   "role": "content",
+   "anchor": "adrenal-gland"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Pancreas and glucose",
+   "section": "endo-7-5",
+   "segment": "E5",
+   "role": "content",
+   "anchor": "pancreas-and-glucose"
+  },
+  {
+   "doc": "endocrine",
+   "level": 3,
+   "heading": "Pituitary, water balance and gonads",
+   "section": "endo-7-5",
+   "segment": "E5",
+   "role": "content",
+   "anchor": "pituitary-water-balance-and-gonads"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "7.6 Dynamic tests: suppress what is high, stimulate what is low",
+   "section": "endo-7-6",
+   "segment": "E5",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "8. Chapter summary",
+   "section": "endo-8",
+   "segment": "E5",
+   "role": "content"
+  },
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "9. Review questions",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "Multiple choice",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions",
+   "anchor": "multiple-choice"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "Short answer",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions",
+   "anchor": "short-answer"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "Clinical cases",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions",
+   "anchor": "clinical-cases"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "Laboratory tests and receptors",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions",
+   "anchor": "laboratory-tests-and-receptors"
+  },
+  {
+   "doc": "endocrine",
+   "level": 1,
+   "heading": "Answer key",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions",
+   "anchor": "answer-key"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "Multiple choice",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions",
+   "anchor": "answer-multiple-choice"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "Short answer (model points)",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions",
+   "anchor": "answer-short-answer-model-points"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "Clinical cases (model points)",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions",
+   "anchor": "answer-clinical-cases-model-points"
+  },
+  {
+   "doc": "endocrine",
+   "level": 2,
+   "heading": "Laboratory tests and receptors (model points)",
+   "section": "endo-9",
+   "segment": "E6",
+   "role": "questions",
+   "anchor": "answer-laboratory-tests-and-receptors-model-points"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "1. Introduction",
+   "section": "g2-lft-1",
+   "segment": "C6",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 2 intro during C6, add only what is missing"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "1.1 When to order them",
+   "section": "g2-lft-1-1",
+   "segment": "C6",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 2 intro during C6, add only what is missing"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "1.2 What the panel is used for",
+   "section": "g2-lft-1-2",
+   "segment": "C6",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 2 intro during C6, add only what is missing"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "2. The liver unit: a short anatomical refresher",
+   "section": "g2-lft-2",
+   "segment": "C6",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 2 intro during C6, add only what is missing"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "3. The three categories of liver tests",
+   "section": "g2-lft-3",
+   "segment": "C6",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 2 intro during C6, add only what is missing"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "4. Hepatocellular injury: AST and ALT",
+   "section": "g2-lft-4",
+   "segment": "C6",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "4.1 Physiology and specificity",
+   "section": "g2-lft-4-1",
+   "segment": "C6",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "4.2 How high is high?",
+   "section": "g2-lft-4-2",
+   "segment": "C6",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "4.3 The R value: classifying the pattern",
+   "section": "g2-lft-4-3",
+   "segment": "C6",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "4.4 The AST:ALT ratio",
+   "section": "g2-lft-4-4",
+   "segment": "C6",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "4.5 Causes of hepatocellular injury",
+   "section": "g2-lft-4-5",
+   "segment": "C6",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 3,
+   "heading": "A. Direct hepatocyte injury",
+   "section": "g2-lft-4-5",
+   "segment": "C6",
+   "role": "content",
+   "anchor": "a-direct-hepatocyte-injury"
+  },
+  {
+   "doc": "lft",
+   "level": 3,
+   "heading": "B. Metabolic and inherited disease (usually chronic, mild elevation)",
+   "section": "g2-lft-4-5",
+   "segment": "C6",
+   "role": "content",
+   "anchor": "b-metabolic-and-inherited-disease-usually-chronic-mild-elevation"
+  },
+  {
+   "doc": "lft",
+   "level": 3,
+   "heading": "C. Vascular causes",
+   "section": "g2-lft-4-5",
+   "segment": "C6",
+   "role": "content",
+   "anchor": "c-vascular-causes"
+  },
+  {
+   "doc": "lft",
+   "level": 3,
+   "heading": "D. Acute biliary obstruction",
+   "section": "g2-lft-4-5",
+   "segment": "C6",
+   "role": "content",
+   "anchor": "d-acute-biliary-obstruction"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "5. Cholestasis: ALP, GGT and 5′-nucleotidase",
+   "section": "g2-lft-5",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "5.1 Physiology",
+   "section": "g2-lft-5-1",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "5.2 The enzymes and their non-hepatic sources",
+   "section": "g2-lft-5-2",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "5.3 Intrahepatic cholestasis",
+   "section": "g2-lft-5-3",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "5.4 Extrahepatic cholestasis (obstruction)",
+   "section": "g2-lft-5-4",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "5.5 Diagnostic approach to a cholestatic panel",
+   "section": "g2-lft-5-5",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "6. Bilirubin and the hyperbilirubinemias",
+   "section": "g2-lft-6",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "6.1 Metabolism",
+   "section": "g2-lft-6-1",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "6.2 Urine and stool clues",
+   "section": "g2-lft-6-2",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "6.3 Unconjugated hyperbilirubinemia",
+   "section": "g2-lft-6-3",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "6.4 Mixed hyperbilirubinemia",
+   "section": "g2-lft-6-4",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "6.5 Conjugated hyperbilirubinemia",
+   "section": "g2-lft-6-5",
+   "segment": "C7",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "7. True synthetic function",
+   "section": "g2-lft-7",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "7.1 Albumin and total protein",
+   "section": "g2-lft-7-1",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "7.2 Prothrombin time and INR",
+   "section": "g2-lft-7-2",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "7.3 Thrombocytopenia in chronic liver disease",
+   "section": "g2-lft-7-3",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "7.4 Ammonia and other adjuncts",
+   "section": "g2-lft-7-4",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "8. Putting it together: diagnostic algorithms",
+   "section": "g2-lft-8",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "8.1 Master approach",
+   "section": "g2-lft-8-1",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "8.2 Algorithm for severely raised AST/ALT (>1000 IU/L)",
+   "section": "g2-lft-8-2",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "8.3 Algorithm for hyperbilirubinemia",
+   "section": "g2-lft-8-3",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "9. Reference ranges and laboratory quality checks",
+   "section": "g2-lft-9",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 2,
+   "heading": "9.1 Exam pearls",
+   "section": "g2-lft-9-1",
+   "segment": "C8",
+   "role": "content"
+  },
+  {
+   "doc": "lft",
+   "level": 1,
+   "heading": "Sources and update notes",
+   "section": "g2-lft-sources",
+   "segment": null,
+   "role": "sources",
+   "note": "reference list: kept in merge-rules.md sources, not a reader section"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "1. Why we test the kidneys",
+   "section": "g3-rft-1",
+   "segment": "C3",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 3 urea/creatinine/eGFR/urate/Na-K sections during C3, add only what is missing"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "2. The panel at a glance",
+   "section": "g3-rft-2",
+   "segment": "C3",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 3 urea/creatinine/eGFR/urate/Na-K sections during C3, add only what is missing"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "3. Urea (and blood urea nitrogen)",
+   "section": "g3-rft-3",
+   "segment": "C3",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 3 urea/creatinine/eGFR/urate/Na-K sections during C3, add only what is missing"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "4. Creatinine",
+   "section": "g3-rft-4",
+   "segment": "C3",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 3 urea/creatinine/eGFR/urate/Na-K sections during C3, add only what is missing"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "5. eGFR (a calculation, not a bench assay)",
+   "section": "g3-rft-5",
+   "segment": "C3",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 3 urea/creatinine/eGFR/urate/Na-K sections during C3, add only what is missing"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "6. Uric acid (urate)",
+   "section": "g3-rft-6",
+   "segment": "C3",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 3 urea/creatinine/eGFR/urate/Na-K sections during C3, add only what is missing"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "7. Sodium and potassium",
+   "section": "g3-rft-7",
+   "segment": "C3",
+   "role": "content",
+   "note": "not listed in plan; check against existing Part 3 urea/creatinine/eGFR/urate/Na-K sections during C3, add only what is missing"
+  },
+  {
+   "doc": "rft",
+   "level": 3,
+   "heading": "Potassium",
+   "section": "g3-rft-7",
+   "segment": "C3",
+   "role": "content",
+   "anchor": "potassium",
+   "note": "not listed in plan; check against existing Part 3 urea/creatinine/eGFR/urate/Na-K sections during C3, add only what is missing"
+  },
+  {
+   "doc": "rft",
+   "level": 3,
+   "heading": "Sodium",
+   "section": "g3-rft-7",
+   "segment": "C3",
+   "role": "content",
+   "anchor": "sodium",
+   "note": "not listed in plan; check against existing Part 3 urea/creatinine/eGFR/urate/Na-K sections during C3, add only what is missing"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "8. Urine albumin and the albumin:creatinine ratio (ACR)",
+   "section": "g3-rft-8",
+   "segment": "C3",
+   "role": "content"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "9. Putting the results together",
+   "section": "g3-rft-9",
+   "segment": "C4",
+   "role": "content"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "10. AKI and CKD",
+   "section": "g3-rft-10",
+   "segment": "C4",
+   "role": "content"
+  },
+  {
+   "doc": "rft",
+   "level": 3,
+   "heading": "Acute kidney injury (AKI)",
+   "section": "g3-rft-10",
+   "segment": "C4",
+   "role": "content",
+   "anchor": "acute-kidney-injury-aki"
+  },
+  {
+   "doc": "rft",
+   "level": 3,
+   "heading": "Chronic kidney disease (CKD)",
+   "section": "g3-rft-10",
+   "segment": "C4",
+   "role": "content",
+   "anchor": "chronic-kidney-disease-ckd"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "11. Drugs and kidney function",
+   "section": "g3-rft-11",
+   "segment": "C5",
+   "role": "content"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "12. Quality and pre-analytical points",
+   "section": "g3-rft-12",
+   "segment": "C5",
+   "role": "content"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "13. Quick revision questions",
+   "section": "g3-rft-13",
+   "segment": "C9",
+   "role": "questions"
+  },
+  {
+   "doc": "rft",
+   "level": 2,
+   "heading": "14. Sources to verify against",
+   "section": "g3-rft-sources",
+   "segment": null,
+   "role": "sources",
+   "note": "reference list: kept in merge-rules.md sources, not a reader section"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "1. Why urinalysis, and why it goes wrong",
+   "section": "g4-ua-1",
+   "segment": "C1",
+   "role": "content",
+   "note": "not listed in plan; folded into C1"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "2. The three parts of urinalysis",
+   "section": "g4-ua-2",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "3. Physical examination",
+   "section": "g4-ua-3",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "4. Dipstick tests",
+   "section": "g4-ua-4",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.1 Specific gravity (SG)",
+   "section": "g4-ua-4-1",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.2 pH",
+   "section": "g4-ua-4-2",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.3 Protein",
+   "section": "g4-ua-4-3",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.4 Blood",
+   "section": "g4-ua-4-4",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.5 Leukocyte esterase",
+   "section": "g4-ua-4-5",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.6 Nitrite",
+   "section": "g4-ua-4-6",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.7 Glucose",
+   "section": "g4-ua-4-7",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.8 Ketones",
+   "section": "g4-ua-4-8",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.9 Bilirubin",
+   "section": "g4-ua-4-9",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.10 Urobilinogen",
+   "section": "g4-ua-4-10",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "4.11 Dipstick patterns",
+   "section": "g4-ua-4-11",
+   "segment": "C1",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "5. Microscopy of urine sediment",
+   "section": "g4-ua-5",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "5.1 Cells",
+   "section": "g4-ua-5-1",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "5.2 Casts",
+   "section": "g4-ua-5-2",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "5.3 Crystals",
+   "section": "g4-ua-5-3",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "5.4 Organisms and other findings",
+   "section": "g4-ua-5-4",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "6. Putting the picture together",
+   "section": "g4-ua-6",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 3,
+   "heading": "6.1 Evaluating haematuria",
+   "section": "g4-ua-6-1",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "7. Other urine tests in the urinalysis family",
+   "section": "g4-ua-7",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "8. Common traps (interview favourites)",
+   "section": "g4-ua-8",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "9. Quality and pre-analytical points",
+   "section": "g4-ua-9",
+   "segment": "C2",
+   "role": "content"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "10. Quick revision questions",
+   "section": "g4-ua-10",
+   "segment": "C9",
+   "role": "questions"
+  },
+  {
+   "doc": "urinalysis",
+   "level": 2,
+   "heading": "11. Sources to verify against",
+   "section": "g4-ua-sources",
+   "segment": null,
+   "role": "sources",
+   "note": "reference list: kept in merge-rules.md sources, not a reader section"
+  }
+ ]
+}
