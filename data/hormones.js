@@ -1,0 +1,96 @@
+/* Hormones and endocrinology. Built from the Endocrinology Companion plus standard references. */
+(function () {
+var T = Lab.mk('thyroid'), G = Lab.mk('glucose'), A = Lab.mk('adrenal-pituitary'), P = Lab.mk('reproductive');
+
+T('tsh-ft4', 'TSH, free T4 and free T3', 'Start with TSH; free T4 confirms. Learn the pattern table.',
+ [['Why TSH first', '<p>Feedback: hypothalamus (TRH) → pituitary (TSH) → thyroid (T4, T3) → switches off the top. If the gland fails, TSH goes UP; if the gland overproduces, TSH goes DOWN. A small fall in T4 causes a big rise in TSH, so TSH is the most sensitive test. Measure <b>free</b> T4: total T4 changes with binding protein (TBG), which rises in pregnancy and with estrogen.</p>'],
+  ['Methods and ranges', '<p>TSH by <b>sandwich immunoassay</b>; T4, T3 by <b>competitive immunoassay</b>. Typical: TSH 0.5 to 4.0 mIU/L; free T4 0.8 to 1.8 ng/dL; free T3 2.3 to 4.2 pg/mL. Use your lab’s ranges (pregnancy has its own).</p>'],
+  ['Pattern table', Lab.table(['Pattern', 'TSH', 'Free T4', 'Free T3', 'Meaning'], [['Primary hypothyroidism', 'High', 'Low', 'Low/normal', 'Hashimoto, iodine deficiency, after surgery or radioiodine'], ['Subclinical hypothyroidism', 'High', 'Normal', 'Normal', 'Early failure: repeat in weeks'], ['Central hypothyroidism', 'Low/normal', 'Low', 'Low', 'Pituitary or hypothalamic disease'], ['Primary hyperthyroidism', 'Low', 'High', 'High', 'Graves, toxic nodule, thyroiditis'], ['Subclinical hyperthyroidism', 'Low', 'Normal', 'Normal', 'Mild or early'], ['T3 toxicosis', 'Low', 'Normal', 'High', 'Only T3 raised'], ['Sick euthyroid', 'Normal/low', 'Normal/low', 'Low', 'Acute illness: do not treat, recheck later']])],
+  ['What to order next', '<ul><li>TSH high: free T4, anti-TPO (Hashimoto).</li><li>TSH low: free T4, free T3, TRAb (Graves); uptake scan separates Graves (diffuse), toxic nodule (focal), thyroiditis (low).</li><li>Nodule: ultrasound, then fine needle aspiration. Tumor markers: thyroglobulin after thyroid cancer surgery, calcitonin for medullary carcinoma.</li></ul>']],
+ ['Serum; no fasting needed. <b>Biotin</b> supplements interfere: sandwich assays (TSH) read falsely low and competitive assays (free T4) falsely high, mimicking Graves. Ask about biotin and stop 48 to 72 hours before.', 'Do not interpret thyroid tests during severe illness; amiodarone and pregnancy change interpretation.', 'Heterophile antibodies can give odd TSH results.'],
+ [['r', 'Why is TSH the first test?', 'It is the most sensitive indicator because of feedback: a small change in T4 gives a large change in TSH.'],
+  ['r', 'Why measure free T4 rather than total T4?', 'Total T4 changes with binding protein (TBG), for example rising in pregnancy; free T4 stays normal.'],
+  ['r', 'Which assay type is used for TSH and which for T4?', 'TSH: sandwich immunoassay; T4/T3: competitive immunoassay.'],
+  ['s', 'TSH high, free T4 normal. Diagnosis and action?', 'Subclinical hypothyroidism. Repeat in weeks to months and check anti-TPO before treating.'],
+  ['s', 'TSH low, free T4 and T3 high, eye signs. Which antibody confirms the cause?', 'TRAb (TSH receptor antibody): Graves disease.'],
+  ['s', 'A patient on high-dose biotin has low TSH and high free T4 but no symptoms. Suspect?', 'Biotin interference (false hyperthyroid picture). Repeat after stopping biotin or use another method.']],
+ ['hpt-axis']);
+
+G('glucose-hba1c', 'Glucose, OGTT and HbA1c', 'The diabetes diagnostic tests, tubes and cut-offs.',
+ [['Cut-offs', Lab.table(['Test', 'Normal', 'Prediabetes', 'Diabetes'], [['Fasting plasma glucose (8 h)', 'Below 100 mg/dL (5.6)', '100 to 125', '126 or more (7.0 mmol/L)'], ['2 h OGTT (75 g)', 'Below 140 (7.8)', '140 to 199', '200 or more (11.1)'], ['HbA1c', 'Below 5.7%', '5.7 to 6.4%', '6.5% or more'], ['Random glucose + symptoms', '', '', '200 or more']]) + '<p>Diagnosis needs two abnormal results (same or different tests) unless symptoms with random glucose 200 or more. Gestational (75 g OGTT): fasting 92, 1 h 180, 2 h 153 mg/dL: any one reaches diagnosis.</p>'],
+  ['How glucose is measured', '<p><b>Hexokinase</b> (reference): glucose + ATP → G6P, then G6PD makes NADPH read at 340 nm; specific. <b>Glucose oxidase-peroxidase</b>: Trinder colour reaction. Blood goes into a <b>gray tube</b>: sodium fluoride blocks glycolysis, oxalate is the anticoagulant. Without it glucose falls about 5 to 7% per hour.</p>'],
+  ['HbA1c', '<p>Glucose attaches irreversibly to hemoglobin, so HbA1c shows average glucose over the red-cell life, about 3 months (weighted to the last month). eAG (mg/dL) = 28.7 × A1c − 46.7 (A1c 7% ≈ 154). <b>Falsely low:</b> hemolysis, blood loss, recent transfusion. <b>Falsely high:</b> iron, B12 or folate deficiency, splenectomy. Variants (HbS, C, F) and CKD can interfere. Use fructosamine (2 to 3 weeks) when HbA1c is unreliable or in pregnancy.</p>']],
+ ['Gray top (fluoride/oxalate) for glucose; if a gold or green tube is used, spin and separate within 30 to 60 minutes.', 'Fasting 8 hours before fasting glucose and OGTT; OGTT patient drinks 75 g glucose and has a sample at 2 hours, resting and not smoking.', 'HbA1c: EDTA whole blood, not affected by fasting.', 'Hemolysis does not usually change glucose but can affect some methods.'],
+ [['r', 'Why is glucose collected in a gray tube?', 'Fluoride blocks glycolysis so red cells do not consume glucose in the tube.'],
+  ['r', 'Fasting and 2 h OGTT cut-offs for diabetes?', 'Fasting 126 mg/dL or more; 2 h 200 mg/dL or more.'],
+  ['r', 'Name two causes of falsely low HbA1c.', 'Hemolytic anemia and recent transfusion (also blood loss).'],
+  ['s', 'A patient with sickle cell trait has an HbA1c that does not match home readings. What do you advise?', 'Hemoglobin variants can interfere. Use a method not affected by the variant, or fructosamine/glucose monitoring.'],
+  ['s', 'A glucose sample sat 4 hours in a red-top tube before analysis. Effect?', 'Falsely low glucose (glycolysis). Recollect in a gray tube.']],
+ ['insulin-glucose']);
+
+G('c-peptide-hypoglycemia', 'C-peptide, DKA and hypoglycemia', 'Type 1 vs 2, emergencies, and the insulin/C-peptide table.',
+ [['C-peptide', '<p>Proinsulin splits into insulin and C-peptide in equal amounts. <b>C-peptide is low in type 1, normal or high in type 2.</b> It is better than insulin because the liver removes about half of insulin on first pass and injected insulin has no C-peptide. Autoantibodies (GAD65, IA-2, ZnT8) support type 1.</p>'],
+  ['Emergencies', '<ul><li><b>DKA:</b> glucose often above 250 mg/dL, ketones (beta-hydroxybutyrate), low bicarbonate, high anion gap; potassium may look normal or high even though total body potassium is low.</li><li><b>HHS:</b> glucose above 600, osmolality above 320, little or no ketones.</li><li>Ketone dipstick (nitroprusside) detects acetoacetate, not beta-hydroxybutyrate, so it can underestimate early DKA.</li></ul>'],
+  ['Hypoglycemia', '<p>Whipple triad: glucose below 55 mg/dL, symptoms, relief with glucose. At the time of low glucose measure insulin, C-peptide and a sulfonylurea screen.</p>' + Lab.table(['Insulin', 'C-peptide', 'Meaning'], [['High', 'High', 'Insulinoma or sulfonylurea'], ['High', 'Low', 'Injected insulin'], ['Low', 'Low', 'Not insulin-driven: adrenal insufficiency, liver failure, critical illness, alcohol']])]],
+ ['C-peptide: serum or plasma, collect with a matched glucose; follow the kit for temperature and processing (degrades if left warm).', 'Hypoglycemia work-up: collect at the symptomatic low, not later.', 'Ketones: beta-hydroxybutyrate in serum/blood is preferred.'],
+ [['r', 'Why measure C-peptide instead of insulin?', 'It reflects the body’s own production and is not cleared by the liver or contained in injected insulin.'],
+  ['s', 'Low glucose, high insulin, low C-peptide. Cause?', 'Injected insulin (exogenous).'],
+  ['s', 'Low glucose, high insulin, high C-peptide, sulfonylurea screen negative. Cause?', 'Insulinoma (confirm with imaging).'],
+  ['s', 'Why can potassium look normal in DKA although the patient is depleted?', 'Acidosis and insulin lack shift potassium out of cells; total body potassium is low, and falls once insulin is given.']],
+ ['insulin-glucose']);
+
+A('cortisol-cushing-addison', 'Cortisol, Cushing and Addison', 'Time of day matters; screening and suppression tests.',
+ [['Cortisol basics', '<p>Highest about 8 am, lowest around midnight. Typical 8 am range 5 to 25 µg/dL (138 to 690 nmol/L). Carried on CBG: estrogen and pregnancy raise <b>total</b> cortisol. Stress raises it. Measured by immunoassay (competitive); LC-MS/MS is the reference.</p>'],
+  ['Cushing syndrome (too much)', '<p>Causes: steroid medicines (commonest), pituitary adenoma, ectopic ACTH, adrenal tumor. Screen (abnormal in two of three): overnight 1 mg dexamethasone (8 am cortisol above 1.8 µg/dL means no suppression), late-night salivary cortisol (high), 24 h urinary free cortisol (high). Then ACTH: low = adrenal; normal/high = pituitary or ectopic. Dexamethasone works because it switches off ACTH in healthy people through feedback and barely reads in the assay; a tumor ignores feedback.</p>'],
+  ['Adrenal insufficiency (too little)', Lab.table(['', 'Primary (Addison)', 'Secondary'], [['Cause', 'Autoimmune, TB, hemorrhage', 'Pituitary disease, stopping long-term steroids'], ['ACTH', '<b>High</b>', 'Low/normal'], ['Sodium / potassium', 'Low / <b>high</b>', 'Low / normal'], ['Skin', 'Darkening', 'No darkening']]) + '<p>8 am cortisol below 3 µg/dL suggests it, above 15 makes it unlikely. In between do the <b>Synacthen test</b>: 250 µg cosyntropin, cortisol at 0, 30 and 60 min; peak 18 µg/dL (500 nmol/L) or more is normal. Treat an adrenal crisis before results return.</p>']],
+ ['Cortisol: exact time of collection must be on the request. Draw 8 am for adrenal insufficiency, late-night (salivary) for Cushing.', 'Salivary cortisol: no eating, drinking, brushing or smoking 30 minutes before; use the swab device.', 'ACTH: EDTA on ice, spin cold and freeze promptly (degrades fast).', 'Ask about steroids, estrogen, pregnancy.'],
+ [['r', 'When is cortisol highest and lowest?', 'Highest around 8 am, lowest around midnight.'],
+  ['r', 'Why does dexamethasone work in the screening test?', 'It suppresses ACTH via feedback and barely reacts in the cortisol assay; a tumor ignores feedback and cortisol stays high.'],
+  ['r', 'Why must ACTH be collected on ice?', 'ACTH is unstable and degrades quickly at room temperature.'],
+  ['s', 'Fatigue, low BP, low sodium, high potassium, tanning skin. First test and expected ACTH?', '8 am cortisol; if low or borderline, Synacthen test. ACTH is high in primary adrenal insufficiency.'],
+  ['s', 'A woman on oral contraceptives has a high total cortisol with no Cushing features. Why?', 'Estrogen raises CBG, which raises total (not free) cortisol.']],
+ ['steroid-pathway']);
+
+A('aldosterone-pheo', 'Aldosterone, renin and metanephrines', 'Secondary hypertension tests and their drug traps.',
+ [['Aldosterone and renin', '<ul><li><b>Primary aldosteronism (Conn):</b> hypertension, low potassium, alkalosis. Aldosterone <b>high</b>, renin <b>low</b>. Screen with aldosterone-to-renin ratio, confirm with saline suppression, then CT and adrenal vein sampling.</li><li><b>Secondary hyperaldosteronism</b> (renal artery stenosis, heart failure, cirrhosis): both renin and aldosterone high.</li></ul><p>Correct low potassium (it suppresses aldosterone) and review medicines (many blood-pressure drugs change renin) before testing.</p>'],
+  ['Pheochromocytoma', '<p>Adrenal medulla tumor: episodic headache, sweating, palpitations with hypertension. Test: <b>plasma free metanephrines</b> or 24 h urine fractionated metanephrines. Metanephrines are made continuously in the tumor cells, whereas adrenaline and noradrenaline are released in short bursts with a half-life of minutes. Then CT/MRI, MIBG if needed.</p>'],
+  ['Congenital adrenal hyperplasia', '<p>Commonly 21-hydroxylase deficiency: cortisol cannot be made, ACTH rises, pathway spills into androgens. Test: <b>17-hydroxyprogesterone</b> (high). Newborn girls can have ambiguous genitalia; severe cases lose salt (low sodium, high potassium).</p>']],
+ ['Aldosterone/renin: collect seated after 5 to 15 minutes, mid-morning, potassium normal; transport renin at room temperature (cold activates prorenin).', 'Metanephrines: supine rest for 20 to 30 minutes for plasma; avoid certain drugs (tricyclics, some decongestants) and caffeine; LC-MS/MS preferred.', '24 h urine: acid preservative for catecholamines/metanephrines; record volume.'],
+ [['r', 'Conn syndrome: aldosterone and renin?', 'Aldosterone high, renin low.'],
+  ['r', 'Why are metanephrines preferred to catecholamines for pheochromocytoma?', 'Metanephrines are made continuously inside the tumor, whereas catecholamines are released in bursts and missed.'],
+  ['r', 'What test diagnoses 21-hydroxylase deficiency?', '17-hydroxyprogesterone (high).'],
+  ['s', 'Hypertension with low potassium, high aldosterone and high renin. Which diagnosis and why not Conn?', 'Secondary hyperaldosteronism (renal artery stenosis, heart failure): renin is high, not suppressed.']],
+ ['steroid-pathway']);
+
+A('prolactin-gh-adh', 'Prolactin, growth hormone and ADH disorders', 'Pituitary tests with hook-effect and macroprolactin traps.',
+ [['Prolactin', '<p>Normal below about 20 ng/mL (some labs allow up to 25 in women). It is the one pituitary hormone held back by dopamine, so dopamine blockers raise it. Causes of high: pregnancy, breastfeeding, prolactinoma, drugs (antipsychotics, metoclopramide, domperidone), primary hypothyroidism, kidney failure, stress, macroprolactin (harmless; remove with PEG precipitation). Above about 200 ng/mL is almost always a prolactinoma. A big tumor with a mildly raised level may be the <b>hook effect</b>: dilute and repeat. Next: pregnancy test, TSH, creatinine, medicines, MRI.</p>'],
+  ['Growth hormone', '<p>GH is pulsatile, so random GH is useless. Acromegaly: screen with <b>IGF-1</b>, confirm with a 75 g OGTT (GH should fall below about 1 ng/mL and does not). GH deficiency: low IGF-1 plus a failed stimulation test (insulin tolerance, glucagon or macimorelin).</p>'],
+  ['Diabetes insipidus vs SIADH', Lab.table(['', 'Diabetes insipidus', 'SIADH'], [['ADH', 'Too little (cranial) or kidney ignores it (nephrogenic)', 'Too much'], ['Urine', 'Large volume, dilute, low osmolality', 'Concentrated, urine Na above 30'], ['Serum sodium', 'High', 'Low, with low serum osmolality'], ['Test', 'Water deprivation, then desmopressin', 'Exclude volume depletion, heart, kidney, liver, thyroid, adrenal causes']]) + '<p>Cranial DI: desmopressin concentrates urine; nephrogenic: it does not.</p>']],
+ ['Prolactin: sample about 2 hours after waking; rest 20 minutes (stress raises it); avoid breast stimulation before the test.', 'Request dilution if the tumor is large but the result is mild (hook effect).', 'IGF-1: serum, age- and sex-specific ranges.'],
+ [['r', 'Which pituitary hormone is held back by dopamine?', 'Prolactin.'],
+  ['r', 'What is the hook effect?', 'Extremely high hormone levels saturate both antibodies in a sandwich assay and read falsely low; dilute and repeat.'],
+  ['s', 'Prolactin mildly raised in a patient with a large pituitary tumor. Suspect?', 'Hook effect (prolactinoma with falsely low result) or a non-functioning tumor compressing the stalk. Repeat after dilution.'],
+  ['s', 'Dilute urine, high sodium, no response to desmopressin. Diagnosis?', 'Nephrogenic diabetes insipidus.']],
+ ['hpt-axis']);
+
+P('fsh-lh-sex', 'FSH, LH, estradiol, progesterone, testosterone', 'Timing in the cycle decides the test.',
+ [['Tests', Lab.table(['Test', 'When to sample', 'Use'], [['FSH, LH', 'Days 2 to 5 of the cycle', 'Menopause or ovarian failure (FSH high); pituitary failure (both low); PCOS'], ['Estradiol', 'Early follicular baseline', 'Ovarian function, IVF monitoring'], ['Progesterone', 'Mid-luteal (about day 21)', 'Confirms ovulation'], ['Testosterone', '8 to 10 am; repeat a low result', 'Male hypogonadism; hirsutism and PCOS'], ['SHBG', 'Any', 'Needed to interpret total testosterone'], ['AMH', 'Any day', 'Ovarian reserve']]) + '<p>Typical total testosterone: men about 291 to 1100 ng/dL; women 18 to 54.</p>'],
+  ['Patterns', '<ul><li><b>Primary gonadal failure</b> (menopause, Turner, Klinefelter): LH and FSH HIGH, sex hormone low.</li><li><b>Secondary</b> (pituitary/hypothalamus): LH and FSH low or normal, sex hormone low.</li><li><b>PCOS</b> (Rotterdam, two of three): irregular ovulation, excess androgens, polycystic ovaries. Exclude thyroid disease, high prolactin and 21-hydroxylase CAH first. Often with insulin resistance.</li></ul>']],
+ ['Record day of cycle, pregnancy, contraception and hormone treatment.', 'Testosterone: morning, fasting not required; repeat low results; total testosterone depends on SHBG.', 'Methods: immunoassay; LC-MS/MS preferred for low testosterone in women and children.'],
+ [['r', 'When is progesterone measured to prove ovulation?', 'Mid-luteal phase, about day 21 of a 28-day cycle.'],
+  ['r', 'In primary ovarian failure, what happens to FSH and LH?', 'Both are high because feedback is lost.'],
+  ['s', 'Amenorrhea, FSH and LH low, estradiol low. Level of the problem?', 'Secondary (hypothalamic or pituitary). Check prolactin, TSH, pituitary MRI.'],
+  ['s', 'Hirsutism, irregular periods, high LH:FSH ratio and polycystic ovaries on ultrasound. Diagnosis and first exclusions?', 'PCOS. Exclude thyroid disease, high prolactin and 21-hydroxylase CAH (17-OHP).']],
+ ['hpt-axis']);
+
+P('hcg', 'Beta-hCG and pregnancy tests', 'Why beta, why the hook effect, and what rising hCG means.',
+ [['What it is', '<p>hCG is made by the placenta (syncytiotrophoblast). It has an alpha subunit shared with LH, FSH and TSH, and a <b>unique beta subunit</b>, so assays target beta.</p>'],
+  ['Tests', '<p>Urine test: lateral flow immunochromatographic sandwich assay, detects about 20 to 25 mIU/mL, usually positive by the missed period. Serum quantitative hCG roughly <b>doubles every 48 to 72 hours</b> in early normal pregnancy. Slow rise: ectopic pregnancy or miscarriage. Very high: twins or molar pregnancy. Extremely high levels can give a false negative (hook effect).</p>'],
+  ['Other uses', '<p>Tumor marker (trophoblastic disease, germ cell tumors). Always do hCG before investigating missed periods.</p>']],
+ ['First morning urine is most concentrated for urine tests; run the control line check.', 'Suspected hook effect: dilute the sample (1:10 or more) and repeat.', 'Biotin and heterophile antibodies can give false results.'],
+ [['r', 'Why do hCG tests target the beta subunit?', 'Alpha is shared with LH, FSH and TSH; only beta is unique to hCG.'],
+  ['r', 'How fast does hCG normally rise in early pregnancy?', 'It doubles every 48 to 72 hours.'],
+  ['s', 'Urine test negative but the patient has a missed period and a molar pregnancy is suspected. Why?', 'Hook effect: excess hCG saturates the antibodies. Dilute the urine and repeat.'],
+  ['s', 'hCG rises slowly (only 30% in 48 hours) with pain. What do you consider?', 'Ectopic pregnancy or failing pregnancy. Urgent ultrasound and clinical review.']],
+ ['hpt-axis']);
+})();

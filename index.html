@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f6b5c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lab Prep">
+<title>Lab Interview Prep</title>
+<script>try{var t=localStorage.getItem("labprep.theme");t=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/book.css">
+<link rel="stylesheet" href="assets/guide/endocrine/guide-endocrine.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="logo">&#129514;</span><span class="bt">Lab Prep</span></a>
+  <div class="seg" role="navigation" aria-label="Main"><a id="sw-tests" href="#/tests">Tests</a><a id="sw-guide" href="#/guide">Guide</a><a id="sw-book" href="#/book">Book</a></div>
+  <nav>
+    <a class="icon" href="#/search/" title="Search" aria-label="Search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+    <button id="btn-theme" class="icon" title="Switch day or night mode" aria-label="Toggle theme"></button>
+    <details class="menu"><summary class="icon" aria-label="More">&#8943;</summary><div class="pop">
+      <button id="btn-export" title="Download your progress">Export progress</button>
+      <label class="btn" title="Load a progress file">Import progress<input id="file-import" type="file" accept="application/json" hidden></label>
+      <button id="btn-reset" title="Clear all progress" aria-label="Reset all progress">Reset all progress</button>
+    </div></details>
+  </nav>
+</header>
+<main id="app"></main>
+
+<!-- engine first, then content files -->
+<script src="js/app.js"></script>
+<script src="data/registry.js"></script>
+<script src="data/chem-lft.js"></script>
+<script src="data/chem-rft.js"></script>
+<script src="data/chem-other.js"></script>
+<script src="data/hormones.js"></script>
+<script src="data/serology.js"></script>
+<script src="data/urinalysis.js"></script>
+<script src="data/hematology.js"></script>
+<script src="data/micro.js"></script>
+<script src="data/labwide.js"></script>
+<script src="data/extra-q.js"></script>
+<script src="data/extra-q2.js"></script>
+<script src="data/pro.js"></script>
+<script src="data/newtests.js"></script>
+<script src="data/extra-q3.js"></script>
+<script src="data/extra-q4.js"></script>
+<script src="data/guide-lab.js"></script>
+<script src="data/guide-endo-companion.js"></script>
+<script src="data/guide-endocrine.js"></script>
+<script src="data/guide-endocrine-questions.js"></script>
+<script src="data/guide-lft.js"></script>
+<script src="data/guide-rft.js"></script>
+<script src="data/guide-urinalysis.js"></script>
+<script src="data/guide-chapter-questions.js"></script>
+<script src="data/guide-x1-electrolytes.js"></script>
+<script src="data/guide-merge.js"></script>
+<script src="data/resources.js"></script>
+<script src="data/resources2.js"></script>
+<script src="data/relations.js"></script>
+<script src="data/relations2.js"></script>
+<script src="data/relations3.js"></script>
+<script src="data/relations4.js"></script>
+<script src="data/relations5.js"></script>
+<script src="data/relations6.js"></script>
+<script src="data/relations7.js"></script>
+<script src="data/relations8.js"></script>
+<script src="data/relations9.js"></script>
+<script src="data/relations10.js"></script>
+<script src="data/relations11.js"></script>
+<script src="data/supplements.js"></script>
+<script src="data/enrich.js"></script>
+<script src="data/enrich2.js"></script>
+<script src="data/enrich3.js"></script>
+<script src="data/enrich4.js"></script>
+<script src="data/newtopics.js"></script>
+<script src="data/fromdocs.js"></script>
+<script src="data/background.js"></script>
+<script src="data/story-lib.js"></script>
+<script src="data/story-00-endocrine.js"></script>
+<script src="data/story-01-liver-bile.js"></script>
+<script src="data/story-02-protein-nitrogen.js"></script>
+<script src="data/story-03-kidney-fluid.js"></script>
+<script src="data/story-04-water-salts-acidbase.js"></script>
+<script src="data/story-05-calcium-bone.js"></script>
+<script src="data/story-06-red-cell-supply.js"></script>
+<script src="data/story-07-hemoglobin-hemolysis.js"></script>
+<script src="data/story-10-hemostasis-mech.js"></script>
+<script src="data/story-11-hemostasis-tests.js"></script>
+<script src="data/story-06-lipids-heart.js"></script>
+<script src="data/story-09-white-immune.js"></script>
+<script src="data/story-12-blood-bank.js"></script>
+<script src="data/story-13-inflammation.js"></script>
+<script src="data/story-14-viral-serology.js"></script>
+<script src="data/story-15-fever-serology.js"></script>
+<script src="data/story-16-urine-chemistry.js"></script>
+<script src="data/story-17-urine-microscopy.js"></script>
+<script src="data/story-18-micro.js"></script>
+<script src="data/story-19-preanalytical.js"></script>
+<script src="data/story-20-qc-safety.js"></script>
+<script src="data/story-21-professional.js"></script>
+<script src="js/features.js"></script>
+<script src="data/features.js"></script>
+<script src="data/features2.js"></script>
+<script src="data/features3.js"></script>
+<script src="data/features4.js"></script>
+<script src="data/features5.js"></script>
+<script src="data/features6.js"></script>
+<script src="data/features7.js"></script>
+<script src="data/features8.js"></script>
+<script src="data/guidemap.js"></script>
+<script src="data/guide-promote.js"></script>
+<script src="data/ranges.js"></script>
+<script src="data/guide-keynums.js"></script>
+<script src="data/quick-chemistry.js"></script>
+<script src="data/quick-hormones.js"></script>
+<script src="data/quick-serology-urine.js"></script>
+<script src="data/quick-hematology.js"></script>
+<script src="data/quick-micro-labwide.js"></script>
+<script src="js/quick.js"></script>
+<script src="js/xref.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/book.js"></script>
+<script src="js/jump.js"></script>
+<script src="js/diagrams.js"></script>
+<script src="data/diagram-glyphs.js"></script>
+<script src="data/diagrams-1.js"></script>
+<script src="data/diagrams-2.js"></script>
+<script src="data/diagrams-3.js"></script>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}</script>
+</body>
+</html>

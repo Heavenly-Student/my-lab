@@ -1,0 +1,17 @@
+/* Scenario questions appended at the end of tests that had none (ids are explicit and stable). */
+(function () {
+  var add = {
+    'bile-fat': ['A patient has pale, greasy, floating stools and low vitamin A, D, E and K. Which tests and what mechanism do you think of?', 'Fat malabsorption. Think of too little bile (obstruction, cholestasis, bile salt loss), too little pancreatic lipase (chronic pancreatitis, cystic fibrosis) or damaged absorption (celiac disease). Check conjugated bilirubin and ALP for cholestasis, and lipase or fecal fat for the pancreas. Fat-soluble vitamins fall because they need micelles to be absorbed.'],
+    'ggt': ['ALP is raised and the clinician asks whether it comes from liver or bone. What do you add and why?', 'Add GGT. GGT is raised in cholestatic liver disease but not in bone disease, so a raised ALP with a raised GGT points to the liver; a raised ALP with a normal GGT points to bone (or another non-hepatic source). ALP isoenzymes are an alternative. Note that alcohol and some drugs also raise GGT.'],
+    'plasma-proteins': ['A patient has low albumin and edema, and the urine dipstick shows heavy protein. What is the likely link, and what do you suggest next?', 'Heavy urinary protein loss (for example nephrotic syndrome) lowers plasma albumin, which lowers oncotic pressure and causes edema. Suggest a urine protein/creatinine or albumin/creatinine ratio and renal function tests; a liver cause (low synthesis) is the other main possibility and is separated by liver tests and the urine result.'],
+    'albumin': ['A patient has a total calcium that is low but no symptoms, and albumin is very low. What do you do before reporting or acting on the calcium?', 'Correct for albumin (corrected Ca = Ca + 0.8 x (4.0 - albumin) in mg/dL) or ask for ionized calcium. Most calcium is protein-bound, so low albumin lowers total calcium without lowering the active ionized fraction. Use your lab\'s method and range.'],
+    'total-protein': ['Total protein is high but albumin is normal. What do you suspect and what test do you suggest?', 'A raised globulin fraction (total protein minus albumin), for example a monoclonal protein in myeloma or chronic inflammation. Suggest serum protein electrophoresis, followed by immunofixation if a band is seen. Dehydration raises both total protein and albumin, so a normal albumin points away from it.'],
+    'vitamin-k': ['A newborn has bleeding with a prolonged PT, and platelets and fibrinogen are normal. What is the likely cause and the prevention?', 'Vitamin K deficiency bleeding: newborns have low stores, a sterile gut and little in breast milk, and factors II, VII, IX and X (and proteins C and S) are vitamin K dependent. PT rises first. PIVKA-II supports the diagnosis. Prevention is a vitamin K injection at birth.'],
+    'pt-inr': ['A patient on warfarin has an INR far above target. The sample was drawn from a line with heparin flushing. What do you do?', 'Suspect contamination or an unsuitable sample: heparin can prolong PT/INR (many reagents neutralize some heparin, but not all). Do not release a critical result blindly. Request a clean recollection from a different site, check the tube fill and clots, and tell the clinician about the discrepancy while the repeat is pending.']
+  };
+  var T = Lab.tests;
+  Object.keys(add).forEach(function (id) {
+    if (!T[id]) return;
+    T[id].questions.push({ id: id + '-s1', level: 'scenario', q: add[id][0], a: add[id][1] });
+  });
+})();

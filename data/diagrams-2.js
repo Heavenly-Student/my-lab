@@ -1,0 +1,145 @@
+/* Diagrams part 2: liver, proteins, acid-base, lipids, cardiac, iron, vitamins. */
+(function () {
+  var D = Lab.dg, T = D.tree, tp = function (t, k, m) { return Math.pow(t / m, k) * Math.exp(k * (1 - t / m)); };
+  function band(sx, sy, L0, R0, T0, B0, arr) { return arr.map(function (b) { return D.t(sx(b[0]), T0 + 12, b[1], { c: 'hd' }); }).join(''); }
+  Lab.addDiagrams([
+    /* ================= LIVER ================= */
+    { id: 'liver-functions', title: 'What the liver tests measure', kind: 'Flow / tree', tests: ['liver-overview', 'lft-patterns'],
+      note: 'A "liver function test" panel mixes injury markers (AST, ALT), cholestasis markers (ALP, GGT) and true function (bilirubin, albumin, PT). Normal AST and ALT do not prove a healthy liver.',
+      svg: function () { return T({ w: 620, nw: 130, gap: 46, rows: [[{ id: 'l', t: 'The liver', c: 'teal', w: 150 }],
+        [{ id: 'i', t: 'Injury', s: 'AST, ALT', c: 'red', at: 0.12 }, { id: 'c', t: 'Cholestasis', s: 'ALP, GGT', c: 'amb', at: 0.37 }, { id: 'e', t: 'Excretion', s: 'bilirubin', c: 'blu', at: 0.62 }, { id: 'sy', t: 'Synthesis', s: 'albumin, PT/INR', c: 'pur', at: 0.88 }]],
+        edges: [['l', 'i'], ['l', 'c'], ['l', 'e'], ['l', 'sy']] }); } },
+    { id: 'bilirubin-pathway', title: 'Bilirubin metabolism', kind: 'Flow / tree', tests: ['bilirubin', 'liver-overview', 'haptoglobin-ldh'],
+      svg: function () { return T({ w: 620, nw: 190, gap: 34, rows: [
+        [{ id: 'a', t: 'Old red cells broken down', s: 'heme to biliverdin to bilirubin', c: 'amb' }],
+        [{ id: 'b', t: 'Unconjugated (indirect) bilirubin', s: 'carried on albumin', c: 'amb' }],
+        [{ id: 'c', t: 'Liver: UGT1A1 conjugates it', s: 'conjugated (direct) bilirubin, water soluble', c: 'teal' }],
+        [{ id: 'd', t: 'Bile ducts to gut', s: 'obstruction here backs up direct bilirubin', c: 'blu' }],
+        [{ id: 'e', t: 'Urobilinogen', s: 'gut bacteria; some reabsorbed', c: 'blu', at: 0.3 }, { id: 'f', t: 'Stercobilin (stool brown)', s: 'urobilin in urine', c: 'blu', at: 0.75 }]],
+        edges: [['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'e'], ['d', 'f']] }); },
+      note: 'Before the liver (pre-hepatic): hemolysis. In the liver (hepatic): hepatitis, Gilbert, Crigler-Najjar. After the liver (post-hepatic): stones, tumour.' },
+    { id: 'jaundice-patterns', title: 'Jaundice: three patterns', kind: 'Chart', tests: ['bilirubin', 'lft-patterns', 'liver-overview', 'urine-dipstick-chem'],
+      svg: function () { return D.matrix({ cols: ['Pre-hepatic (hemolysis)', 'Hepatocellular', 'Obstructive'], hw: 112, w: 660, rows: [
+        { h: 'Bilirubin', cells: [{ t: 'indirect high', c: 'amb' }, { t: 'both high', c: 'red' }, { t: 'direct high', c: 'blu' }] },
+        { h: 'Urine bilirubin', cells: [{ t: 'absent', c: 'grn' }, 'present', 'present'] },
+        { h: 'Urine urobilinogen', cells: [{ t: 'high', c: 'amb' }, 'variable', { t: 'absent or low', c: 'blu' }] },
+        { h: 'Stool', cells: ['normal or dark', 'normal or pale', { t: 'pale, clay-coloured', c: 'blu' }] },
+        { h: 'AST, ALT', cells: ['normal', { t: 'very high', c: 'red' }, 'mild high'] },
+        { h: 'ALP, GGT', cells: ['normal', 'mild high', { t: 'very high', c: 'blu' }] } ] }); } },
+    { id: 'r-factor', title: 'R factor: hepatocellular, mixed or cholestatic', kind: 'Zones', tests: ['lft-patterns', 'ast-alt', 'alp'],
+      note: 'R = (ALT ÷ its upper limit) ÷ (ALP ÷ its upper limit). Use values from the same blood sample.',
+      svg: function () { return D.zones({ min: 0, max: 10, ticks: [0, 1, 2, 3, 4, 5, 6, 8, 10], unit: 'R', zones: [{ f: 0, t: 2, c: 'blu', l: 'cholestatic' }, { f: 2, t: 5, c: 'amb', l: 'mixed' }, { f: 5, t: 10, c: 'red', l: 'hepatocellular' }], marks: [{ v: 2, l: '2' }, { v: 5, l: '5' }] }); } },
+    { id: 'alt-magnitude', title: 'How high is the ALT?', kind: 'Zones', tests: ['ast-alt', 'lft-patterns'],
+      svg: function () { return D.zones({ min: 0, max: 30, ticks: [0, 5, 10, 15, 20, 25, 30], unit: 'multiples of the upper limit of normal', zones: [{ f: 0, t: 5, c: 'amb', l: 'mild: fatty liver, alcohol, drugs, chronic hepatitis' }, { f: 5, t: 15, c: 'red', l: 'moderate' }, { f: 15, t: 30, c: 'red', l: 'marked: viral, ischemic, toxic' }], marks: [{ v: 5, l: '5×' }, { v: 15, l: '15×' }] }); },
+      note: 'Above about 1,000 U/L think acute viral hepatitis, ischemic hepatitis ("shock liver") or acetaminophen or other toxin injury. In alcoholic hepatitis AST is usually under 300 with AST higher than ALT (ratio above 2).' },
+    { id: 'alp-tree', title: 'Raised ALP: liver or bone?', kind: 'Flow / tree', tests: ['alp', 'ggt'],
+      svg: function () { return T({ w: 600, nw: 170, rows: [[{ id: 'a', t: 'ALP raised', c: 'red', w: 140 }], [{ id: 'g', t: 'GGT also raised?', c: 'dash', w: 170 }],
+        [{ id: 'y', t: 'Hepatobiliary', s: 'cholestasis, obstruction, infiltration, drugs', c: 'blu', at: 0.22 }, { id: 'n', t: 'Not liver', s: 'bone growth, fracture, Paget, osteomalacia, pregnancy, intestine', c: 'amb', at: 0.76, w: 200 }]],
+        edges: [['a', 'g'], ['g', 'y', 'yes'], ['g', 'n', 'no']] }); } },
+    { id: 'bile-cycle', title: 'Bile acids and fat digestion', kind: 'Flow / tree', tests: ['bile-fat'],
+      note: 'About 95% of bile acids are reclaimed in the ileum and recycled. Without bile, fat is not emulsified: pale greasy stools and loss of fat-soluble vitamins (A, D, E, K).',
+      svg: function () { return T({ w: 560, nw: 190, gap: 46, rows: [[{ id: 'l', t: 'Liver', s: 'cholesterol to bile acids', c: 'teal', at: 0.24 }, { id: 'g', t: 'Gallbladder', s: 'stores, concentrates bile', c: 'amb', at: 0.76 }],
+        [{ id: 'i', t: 'Ileum', s: '95% reabsorbed', c: 'blu', at: 0.24 }, { id: 'd', t: 'Duodenum', s: 'emulsifies fat into micelles', c: 'blu', at: 0.76 }]],
+        edges: [['l', 'g', 'bile', 'h'], ['g', 'd', 'after a meal'], ['d', 'i', '', 'h'], ['i', 'l', 'portal blood']] }); } },
+    { id: 'ammonia-urea', title: 'Ammonia and the urea cycle', kind: 'Flow / tree', tests: ['amino-ammonia', 'urea'],
+      svg: function () { return T({ w: 600, nw: 170, gap: 40, rows: [[{ id: 'a', t: 'Amino acids and gut bacteria', s: 'ammonia released', c: 'amb' }], [{ id: 'n', t: 'Ammonia (NH3)', s: 'toxic to the brain', c: 'red' }], [{ id: 'u', t: 'Liver urea cycle', s: 'makes urea', c: 'teal' }], [{ id: 'k', t: 'Urea in blood, kidney excretes', s: 'measured as BUN', c: 'blu' }]],
+        edges: [['a', 'n'], ['n', 'u'], ['u', 'k']] }); },
+      note: 'Liver failure or a urea-cycle defect leaves ammonia high with a low urea. Take ammonia on ice and spin quickly, since red cells and delay raise it.' },
+    { id: 'spep', title: 'Serum protein electrophoresis', kind: 'Chart', tests: ['plasma-proteins', 'albumin', 'immunoglobulins', 'total-protein'],
+      note: 'A narrow spike in the gamma region is a monoclonal band (myeloma, MGUS); confirm with immunofixation. A broad hump is polyclonal (chronic inflammation, liver disease).',
+      svg: function () { var g = D.gauss, base = function (x, a, gm) { return g(x, 14, 4.5, a) + g(x, 27, 2.5, 0.7) + g(x, 37, 4, 1.7) + g(x, 56, 6, 2.2) + g(x, 78, 8, gm); };
+        return D.chart({ x0: 0, x1: 100, y0: 0, y1: 10, xt: [], yt: [], xl: '(anode, positive)  to  (cathode, negative)', yl: 'protein', h: 300, extra: function (sx, sy, L0, R0, T0, B0) { return band(sx, sy, L0, R0, T0, B0, [[14, 'Alb'], [27, 'α1'], [37, 'α2'], [56, 'β'], [80, 'γ']]); },
+          series: [{ n: 'normal', c: 'blu', p: D.curve(0, 100, 150, function (x) { return base(x, 9, 2.1); }) }, { n: 'myeloma spike', c: 'red', p: D.curve(0, 100, 150, function (x) { return base(x, 7, 1) + g(x, 82, 2, 6.5); }) }, { n: 'polyclonal', c: 'amb', p: D.curve(0, 100, 150, function (x) { return base(x, 7, 4.8); }) }] }); } },
+    { id: 'biuret', title: 'Biuret method for total protein', kind: 'Flow / tree', tests: ['total-protein', 'albumin'],
+      svg: function () { return T({ w: 640, nw: 140, gap: 40, rows: [[{ id: 'a', t: 'Protein', s: 'peptide bonds', c: 'amb', at: 0.14 }, { id: 'b', t: 'Copper(II) in alkali', c: 'blu', at: 0.38 }, { id: 'c', t: 'Violet complex', c: 'pur', at: 0.62 }, { id: 'd', t: 'Read at 540 nm', s: 'absorbance proportional to protein', c: 'teal', at: 0.88 }]],
+        edges: [['a', 'b', '', 'h'], ['b', 'c', '', 'h'], ['c', 'd', '', 'h']] }); },
+      note: 'Biuret reacts with all proteins. Albumin is usually measured separately by dye binding (bromocresol green or purple).' },
+
+    /* ================= ACID-BASE ================= */
+    { id: 'gamblegram', title: 'The anion gap, drawn', kind: 'Drawing', tests: ['chloride-bicarb', 'blood-gas'],
+      note: 'Anion gap = Na − (Cl + HCO3). Normal about 7 to 13 mmol/L. Unmeasured anions are mainly albumin, phosphate and sulfate; lactate and ketones fill the gap in metabolic acidosis. Low albumin lowers the gap, so correct for it.',
+      svg: function () { var k = 1.6, y0 = 262, s = '', h = function (v) { return v * k; };
+        s += D.r(80, y0 - h(140), 110, h(140), 'k-blu') + D.t(135, y0 - h(70) + 4, 'Na  140', { c: 'hd' }) + D.t(135, y0 + 18, 'cations', { c: 'sm' });
+        s += D.r(290, y0 - h(104), 110, h(104), 'k-grn') + D.t(345, y0 - h(52) + 4, 'Cl  104', { c: 'hd' });
+        s += D.r(290, y0 - h(104) - h(24), 110, h(24), 'k-teal') + D.t(345, y0 - h(104) - h(12) + 4, 'HCO3  24', { c: 'hd' });
+        s += D.r(290, y0 - h(140), 110, h(12), 'k-red') + D.t(345, y0 - h(134) + 4, 'gap 12', { c: 'hd' }) + D.t(345, y0 + 18, 'anions', { c: 'sm' });
+        s += D.l(76, y0, 410, y0, 'ax') + D.l(412, y0 - h(140), 440, y0 - h(140), 'ax') + D.l(412, y0 - h(128), 440, y0 - h(128), 'ax') + D.t(448, y0 - h(134) + 4, 'unmeasured', { a: 'start', c: 'sm' });
+        return D.svg(560, 290, s, 'Anion gap'); } },
+    { id: 'acid-base-tree', title: 'Acid-base: read it in three steps', kind: 'Flow / tree', tests: ['blood-gas', 'chloride-bicarb'],
+      note: 'Normal pH 7.38 to 7.44 (usual teaching 7.35 to 7.45). Then ask whether the compensation fits; a mismatch means a second disorder.',
+      svg: function () { return T({ w: 640, nw: 170, rows: [[{ id: 'a', t: 'Look at the pH', c: 'dash', w: 150 }],
+        [{ id: 'ac', t: 'Acidemia (pH low)', c: 'red', at: 0.25 }, { id: 'al', t: 'Alkalemia (pH high)', c: 'blu', at: 0.75 }],
+        [{ id: 'ra', t: 'PCO2 high', s: 'respiratory acidosis', c: 'red', at: 0.1, w: 128 }, { id: 'ma', t: 'HCO3 low', s: 'metabolic acidosis: then the anion gap', c: 'red', at: 0.36, w: 128 }, { id: 'rl', t: 'PCO2 low', s: 'respiratory alkalosis', c: 'blu', at: 0.64, w: 128 }, { id: 'ml', t: 'HCO3 high', s: 'metabolic alkalosis', c: 'blu', at: 0.9, w: 128 }]],
+        edges: [['a', 'ac'], ['a', 'al'], ['ac', 'ra'], ['ac', 'ma'], ['al', 'rl'], ['al', 'ml']] }); } },
+    { id: 'anion-gap-acidosis', title: 'Metabolic acidosis: gap or no gap?', kind: 'Flow / tree', tests: ['chloride-bicarb', 'blood-gas'],
+      svg: function () { return T({ w: 620, nw: 170, rows: [[{ id: 'a', t: 'Metabolic acidosis', s: 'HCO3 low', c: 'red', w: 150 }], [{ id: 'g', t: 'Anion gap', c: 'dash', w: 120 }],
+        [{ id: 'h', t: 'High gap', s: 'lactate, ketones (DKA, starvation), renal failure, toxic alcohols, salicylate', c: 'amb', at: 0.24, w: 200 }, { id: 'n', t: 'Normal gap (high chloride)', s: 'diarrhea, renal tubular acidosis, saline, pancreatic loss', c: 'blu', at: 0.76, w: 200 }]],
+        edges: [['a', 'g'], ['g', 'h', 'above 13'], ['g', 'n', '7 to 13']] }); } },
+
+    /* ================= LIPIDS, CARDIAC ================= */
+    { id: 'lipoproteins', title: 'Lipoprotein particles', kind: 'Drawings', tests: ['cholesterol-ldl-hdl', 'triglycerides'],
+      note: 'Bigger, lighter particles carry more triglyceride; smaller, denser particles carry more cholesterol and protein. Fasting is not needed for a routine lipid panel, but a very high triglyceride makes the Friedewald LDL unreliable (valid below about 400).',
+      svg: function () { function lp(r, c, apo) { var o = D.c(50, 32, r, 'k-' + c), ins = Math.max(2, r / 5); for (var i = 0; i < 9; i++) { var a = i * 0.7; o += D.c(50 + Math.cos(a) * r * 0.55, 32 + Math.sin(a) * r * 0.55, Math.max(1.4, r / 9), 'f-' + c); } return o; }
+        return D.tiles({ cols: 4, items: [{ n: 'Chylomicron', sub: 'dietary fat, mostly TG', g: lp(28, 'yel') }, { n: 'VLDL', sub: 'liver TG to tissues', g: lp(22, 'amb') }, { n: 'LDL', sub: 'cholesterol to tissues', g: lp(15, 'red') }, { n: 'HDL', sub: 'cholesterol back to liver', g: lp(9, 'grn') }] }); } },
+    { id: 'lipid-transport', title: 'How lipids travel', kind: 'Flow / tree', tests: ['cholesterol-ldl-hdl', 'triglycerides'],
+      note: 'HDL collects cholesterol from tissues and returns it to the liver (reverse transport). Low-density lipoprotein receptors on liver cells clear LDL; PCSK9 and statins act on this step.',
+      svg: function () { return T({ w: 600, nw: 190, gap: 38, rows: [[{ id: 'i', t: 'Gut: dietary fat', c: 'amb', at: 0.24 }, { id: 'lv', t: 'Liver makes VLDL', c: 'teal', at: 0.76 }],
+        [{ id: 'c', t: 'Chylomicrons', s: 'lipoprotein lipase strips TG', c: 'amb', at: 0.24 }, { id: 'v', t: 'VLDL to IDL', s: 'lipoprotein lipase', c: 'amb', at: 0.76 }],
+        [{ id: 'r', t: 'Remnants cleared by liver', c: 'teal', at: 0.24 }, { id: 'l', t: 'LDL', s: 'delivers cholesterol to cells', c: 'red', at: 0.76 }]],
+        edges: [['i', 'c'], ['c', 'r'], ['lv', 'v'], ['v', 'l']] }); } },
+    { id: 'ldl-zones', title: 'LDL cholesterol categories', kind: 'Zones', tests: ['cholesterol-ldl-hdl'],
+      svg: function () { return D.zones({ min: 50, max: 220, ticks: [50, 100, 130, 160, 190, 220], unit: 'LDL, mg/dL', zones: [{ f: 50, t: 100, c: 'grn', l: 'optimal' }, { f: 100, t: 130, c: 'teal', l: 'near' }, { f: 130, t: 160, c: 'amb', l: 'borderline' }, { f: 160, t: 190, c: 'red', l: 'high' }, { f: 190, t: 220, c: 'red', l: 'very high' }], marks: [{ v: 100, l: '100' }, { v: 190, l: '190' }] }); },
+      note: 'Treatment targets depend on the patient\'s overall risk, so these are descriptive categories rather than goals. Total cholesterol below 200 and HDL above 40 (men) or 50 (women) are the usual references.' },
+    { id: 'tg-zones', title: 'Triglyceride categories', kind: 'Zones', tests: ['triglycerides'],
+      note: 'Above 1,000 mg/dL the risk of pancreatitis rises. Very high triglyceride makes serum milky (lipemic) and can interfere with other tests.',
+      svg: function () { return D.zones({ min: 0, max: 1200, ticks: [0, 150, 200, 500, 1000, 1200], unit: 'triglycerides, mg/dL', zones: [{ f: 0, t: 150, c: 'grn', l: 'normal' }, { f: 150, t: 200, c: 'amb', l: 'borderline' }, { f: 200, t: 500, c: 'amb', l: 'high 200 to 499' }, { f: 500, t: 1000, c: 'red', l: 'very high' }, { f: 1000, t: 1200, c: 'red', l: 'pancreatitis' }], marks: [{ v: 150, l: '150' }, { v: 500, l: '500' }, { v: 1000, l: '1,000' }] }); } },
+    { id: 'cardiac-markers', title: 'Cardiac marker timelines', kind: 'Chart', tests: ['troponin'],
+      note: 'Troponin stays up for 7 to 14 days. Myoglobin is early but not specific; CK-MB falls back in 2 to 3 days, so it helps date a re-infarction.',
+      svg: function () { return D.chart({ x0: 0, x1: 120, y0: 0, y1: 1.05, xt: [0, 20, 40, 60, 80, 100, 120], yt: [0, 0.5, 1], xl: 'hours after onset', yl: 'relative level', h: 310, hl: [{ y: 0.1, t: 'cut-off', c: 'red' }], series: [{ n: 'myoglobin', c: 'blu', p: D.curve(0, 120, 120, function (t) { return tp(t, 2, 4); }) }, { n: 'CK-MB', c: 'red', p: D.curve(0, 120, 120, function (t) { return tp(t, 2, 18); }) }, { n: 'troponin', c: 'grn', p: D.curve(0, 120, 120, function (t) { return tp(t, 1.2, 30); }) }] }); } },
+    { id: 'chest-pain-tree', title: 'Chest pain and troponin', kind: 'Flow / tree', tests: ['troponin'],
+      note: 'Illustrative pathway. A raised troponin means myocardial injury; it becomes infarction when there is also clinical or ECG evidence of ischemia. Kidney failure, sepsis and myocarditis also raise it.',
+      svg: function () { return T({ w: 640, nw: 170, rows: [[{ id: 'a', t: 'Chest pain: ECG and troponin at presentation', c: 'teal', w: 250 }],
+        [{ id: 'lo', t: 'Very low and 3 h or more from onset', s: 'MI ruled out', c: 'grn', at: 0.15 }, { id: 'mid', t: 'In between', s: 'repeat in 1 to 3 h', c: 'amb', at: 0.5 }, { id: 'hi', t: 'High', s: 'myocardial injury', c: 'red', at: 0.85 }],
+        [{ id: 'd', t: 'Rise or fall (delta) over the 99th percentile?', c: 'dash', at: 0.5, w: 250 }],
+        [{ id: 'y', t: 'Acute myocardial injury', s: 'infarction if ischemia evidence', c: 'red', at: 0.25 }, { id: 'nn', t: 'No change', s: 'chronic injury or other cause', c: 'blu', at: 0.75 }]],
+        edges: [['a', 'lo'], ['a', 'mid'], ['a', 'hi'], ['mid', 'd'], ['hi', 'd'], ['d', 'y', 'dynamic'], ['d', 'nn', 'stable']] }); } },
+    { id: 'pancreatic-enzymes', title: 'Amylase and lipase after pancreatitis', kind: 'Chart', tests: ['amylase-lipase'],
+      note: 'Illustrative shapes. Lipase is more specific for the pancreas and stays raised longer; amylase returns to normal within a few days. Diagnosis needs two of three: typical pain, enzymes above 3 times the upper limit, imaging.',
+      svg: function () { var am = function (t) { return t <= 1.5 ? Math.pow(t / 1.5, 1.5) : Math.exp(-(t - 1.5) / 1.4); }, li = function (t) { return t <= 1 ? Math.pow(t, 1.5) : Math.exp(-(t - 1) / 4.5); };
+        return D.chart({ x0: 0, x1: 14, y0: 0, y1: 1.05, xt: [0, 2, 4, 6, 8, 10, 12, 14], yt: [0, 0.5, 1], xl: 'days after onset', yl: 'relative level', h: 300, hl: [{ y: 0.12, t: 'upper limit of normal', c: 'gry' }], series: [{ n: 'amylase', c: 'blu', p: D.curve(0, 14, 140, am) }, { n: 'lipase', c: 'red', p: D.curve(0, 14, 140, li) }] }); } },
+    { id: 'bnp-zones', title: 'BNP: heart failure rule-out', kind: 'Zones', tests: ['bnp'],
+      note: 'Typical values: BNP below 100 pg/mL makes acute heart failure unlikely; NT-proBNP below 300 pg/mL rules it out at any age, with higher age-adjusted rule-in values (450, 900, 1,800 pg/mL). Kidney failure, atrial fibrillation and age raise both; obesity lowers both.',
+      svg: function () { return D.zones({ min: 0, max: 800, ticks: [0, 100, 200, 300, 400, 500, 600, 800], unit: 'BNP, pg/mL', zones: [{ f: 0, t: 100, c: 'grn', l: 'unlikely' }, { f: 100, t: 400, c: 'amb', l: 'grey zone' }, { f: 400, t: 800, c: 'red', l: 'heart failure likely' }], marks: [{ v: 100, l: '100' }, { v: 400, l: '400' }] }); } },
+
+    /* ================= IRON, VITAMINS ================= */
+    { id: 'iron-pathway', title: 'Iron: from food to red cells and back', kind: 'Flow / tree', tests: ['iron-studies', 'esr-retic'],
+      svg: function () { return T({ w: 600, nw: 175, gap: 38, rows: [[{ id: 'a', t: 'Duodenum absorbs iron', s: 'hepcidin blocks absorption', c: 'amb', at: 0.24 }, { id: 'b', t: 'Transferrin carries it', s: 'TIBC shows its capacity', c: 'blu', at: 0.76 }],
+        [{ id: 'f', t: 'Ferritin stores iron', s: 'liver, marrow, macrophages', c: 'teal', at: 0.24 }, { id: 'e', t: 'Marrow makes hemoglobin', s: 'about 2/3 of body iron', c: 'red', at: 0.76 }],
+        [{ id: 'm', t: 'Macrophages recycle old red cells', s: 'most daily iron comes from here', c: 'amb', at: 0.5, w: 220 }]],
+        edges: [['a', 'b', '', 'h'], ['b', 'f'], ['b', 'e'], ['e', 'm'], ['m', 'f']] }); } },
+    { id: 'iron-patterns', title: 'Iron study patterns', kind: 'Chart', tests: ['iron-studies', 'cbc-indices'],
+      svg: function () { return D.matrix({ cols: ['Iron', 'TIBC', 'TSAT', 'Ferritin'], hw: 150, rows: [
+        { h: 'Iron deficiency', cells: [{ t: 'low', c: 'blu' }, { t: 'high', c: 'red' }, { t: 'low', c: 'blu' }, { t: 'low', c: 'blu' }] },
+        { h: 'Chronic disease', cells: [{ t: 'low', c: 'blu' }, 'low or normal', 'low or normal', { t: 'normal or high', c: 'red' }] },
+        { h: 'Thalassemia trait', cells: ['normal', 'normal', 'normal', 'normal'] },
+        { h: 'Iron overload', cells: [{ t: 'high', c: 'red' }, 'low or normal', { t: 'high', c: 'red' }, { t: 'high', c: 'red' }] },
+        { h: 'Sideroblastic anemia', cells: [{ t: 'high', c: 'red' }, 'normal', { t: 'high', c: 'red' }, { t: 'high', c: 'red' }] } ] }); },
+      note: 'Ferritin is an acute-phase protein: in inflammation a "normal" ferritin can hide deficiency (up to about 100 ng/mL may still be iron deficient with a low TSAT).' },
+    { id: 'b12-absorption', title: 'Vitamin B12 absorption and where it fails', kind: 'Flow / tree', tests: ['b12', 'folate'],
+      svg: function () { return T({ w: 620, nw: 170, gap: 40, rows: [[{ id: 'a', t: 'Food B12', s: 'animal foods only', c: 'amb', at: 0.3 }, { id: 'b', t: 'Stomach acid frees it', s: 'fails: atrophic gastritis, PPI', c: 'red', at: 0.8 }],
+        [{ id: 'c', t: 'Intrinsic factor binds it', s: 'fails: pernicious anemia, gastrectomy', c: 'red', at: 0.8 }, { id: 'd', t: 'Terminal ileum absorbs it', s: 'fails: Crohn, resection, fish tapeworm', c: 'red', at: 0.3 }],
+        [{ id: 'e', t: 'Transcobalamin carries it to cells', c: 'teal', at: 0.55, w: 230 }]],
+        edges: [['a', 'b', '', 'h'], ['b', 'c'], ['c', 'd', '', 'h'], ['d', 'e']] }); } },
+    { id: 'b12-folate-markers', title: 'B12 versus folate deficiency', kind: 'Chart', tests: ['b12', 'folate'],
+      svg: function () { return D.matrix({ cols: ['B12 deficiency', 'Folate deficiency'], hw: 150, rows: [
+        { h: 'MCV, hypersegmented neutrophils', cells: [{ t: 'high, present', c: 'pur' }, { t: 'high, present', c: 'pur' }] },
+        { h: 'Methylmalonic acid (MMA)', cells: [{ t: 'high', c: 'red' }, { t: 'normal', c: 'grn' }] },
+        { h: 'Homocysteine', cells: [{ t: 'high', c: 'red' }, { t: 'high', c: 'red' }] },
+        { h: 'Nerve damage', cells: [{ t: 'yes: numbness, ataxia', c: 'red' }, { t: 'no', c: 'grn' }] },
+        { h: 'Folic acid given alone', cells: [{ t: 'improves blood, nerves worsen', c: 'amb' }, { t: 'corrects it', c: 'grn' }] } ] }); } },
+    { id: 'vitamin-k-cycle', title: 'Vitamin K cycle and warfarin', kind: 'Flow / tree', tests: ['vitamin-k', 'pt-inr', 'clotting-factors'],
+      note: 'Factor VII has the shortest half-life (about 6 h), so the PT rises first when warfarin starts or vitamin K is lacking. Protein C and S fall early too, hence the early paradoxical clotting risk.',
+      svg: function () { return T({ w: 600, nw: 180, gap: 44, rows: [[{ id: 'k', t: 'Reduced vitamin K', c: 'teal', at: 0.22 }, { id: 'f', t: 'Carboxylates factors II, VII, IX, X, protein C and S', c: 'blu', at: 0.78, w: 210 }], [{ id: 'e', t: 'Vitamin K epoxide', c: 'amb', at: 0.5 }]],
+        edges: [['k', 'f', 'gamma-carboxylase', 'h'], ['f', 'e'], ['e', 'k', 'VKOR: warfarin blocks', 'dash']] }); } }
+  ]);
+})();
